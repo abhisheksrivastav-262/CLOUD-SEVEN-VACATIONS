@@ -34,6 +34,7 @@ function PackageContent({slug}: {slug:string}) {
         {p.accommodation&&<><h3>Night-by-night stays</h3><ul>{p.accommodation.map(x=><li key={x}>{x}</li>)}</ul></>}
         {p.itinerary&&<><h2>Day-wise itinerary</h2><div className="itinerary-list">{p.itinerary.map((day,i)=><details key={day.title} open={i===0}><summary><span>Day {i+1}</span> {day.title}</summary><ul>{day.details.map(x=><li key={x}>{x}</li>)}</ul></details>)}</div></>}
         {p.inclusions&&<><h2>Package inclusions</h2><ul>{p.inclusions.map(x=><li key={x}>{x}</li>)}</ul></>}
+        {p.exclusions&&<><h2>Package exclusions</h2><ul>{p.exclusions.map(x=><li key={x}>{x}</li>)}</ul></>}
         {!p.itinerary&&<><h3>Itinerary</h3><p>Request the full itinerary from Cloud Seven Vacations.</p></>}
         <h3>Important information</h3><ul>{(p.notes||[]).map(x=><li key={x}>{x}</li>)}<li>Final rates and availability must be confirmed with Cloud Seven Vacations.</li></ul>
         <h2 id="travel-enquiry">Travel enquiry</h2><p>Share your dates and contact details with our team.</p>

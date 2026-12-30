@@ -26,3 +26,7 @@ Locally optimized images from Unsplash.
 - Gangtok — [Upbeat Nomad](https://unsplash.com/photos/LEZkf_qXzpk)
 - Kashmir houseboats — [Ajinlal P](https://unsplash.com/photos/o7SpmTcZ3jI)
 - Kashmir valley — [Ankur Khandelwal](https://unsplash.com/photos/n6hGtW_DeCg)
+
+## Sri Lanka
+
+[Landscape view of Sigiriya Fortress](https://commons.wikimedia.org/wiki/File:Landscape_view_of_Sigiriya_Fortress.jpg) by WKMI96, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Resized and converted to WebP.

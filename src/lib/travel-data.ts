@@ -13,7 +13,7 @@ export const destinations = ([
   ["Maldives","international","photo-1514282401047-d79a71a590e8","Turquoise lagoons and quiet islands set the scene for a slow escape.","Coral reefs, island lagoons, Malé","November–April"],
   ["Switzerland","international","photo-1464822759023-fed622ff2c3b","Alpine peaks, lakes and scenic rail journeys define this mountain getaway.","Zermatt, Lake Lucerne, Jungfrau region","June–September for hiking; December–March for snow"],
   ["Bali","international","photo-1537996194471-e657df975ab4","Temple landscapes, rice terraces and coastal retreats offer a varied island journey.","Ubud, Uluwatu, Tegallalang","April–October"],
-  ["Paris","international","photo-1502602898657-3e91760cbb34","Explore art museums, historic streets and cafés along the Seine.","Eiffel Tower, Louvre, Montmartre","April–June and September–October"],
+  ["Sri Lanka","international","sri-lanka","Explore ancient rock fortresses, lush tea country and tropical coastlines.","Sigiriya, Kandy, Ella, Galle","December–April for the south and west coast"],
   ["Thailand","international","photo-1528181304800-259b08848526","From Bangkok temples to island beaches, Thailand offers many ways to explore.","Bangkok, Chiang Mai, Phuket","November–February for much of the country"],
   ["Singapore","international","photo-1525625293386-3f8f99389edd","A compact city with gardens, waterfront architecture and diverse food neighbourhoods.","Gardens by the Bay, Marina Bay, Chinatown","February–April"],
   ["Malaysia","international","photo-1596422846543-75c6fc197f07","City skylines and tropical islands make Malaysia a versatile holiday choice.","Kuala Lumpur, Langkawi, George Town","December–April for the west coast"],
@@ -26,7 +26,7 @@ export const destinations = ([
   ["Uttarakhand","domestic","photo-1544735716-392fe2489ffa","Himalayan trails, riverside towns and mountain retreats invite exploration.","Rishikesh, Nainital, Auli","March–June; September–November"],
   ["Andaman","domestic","andaman","Island beaches and marine scenery make for a laid-back coastal journey.","Swaraj Dweep, Shaheed Dweep, Cellular Jail","November–April"],
 ] as const).map(([name, region, photo, intro, attractions, season]) => ({
-  name, region, slug: name.toLowerCase(), image: image(photo), intro, attractions, season,
+  name, region, slug: name.toLowerCase().replaceAll(" ", "-"), image: image(photo), intro, attractions, season,
 }));
 export const services = ([
   ["International Tours","Explore overseas routes and discuss the destination, pace and travel arrangements that suit you."],

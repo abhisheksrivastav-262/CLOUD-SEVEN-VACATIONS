@@ -2,7 +2,7 @@ export type ItineraryDay = { title: string; details: string[] };
 export type TravelPackage = {
   slug: string; destination: string; type: string; duration: string; title: string;
   highlights: string; image: string; price?: string; ex?: string; groupSize?: number;
-  priceOptions?: { price: string; min: number }[]; overview?: string; inclusions?: string[];
+  priceOptions?: { price: string; min: number }[]; overview?: string; inclusions?: string[]; exclusions?: string[];
   accommodation?: string[]; itinerary?: ItineraryDay[]; notes?: string[]; gallery?: string[];
 };
 const photo = (name: string) => `/travel/${name}.webp`;
@@ -14,7 +14,16 @@ export const holidayPackages: TravelPackage[] = [
     highlights:"Phuentsholing · Thimphu · Punakha · Paro",
     overview:"Explore Bhutan’s mountain roads, historic dzongs and Buddhist landmarks on a seven-day journey through Phuentsholing, Thimphu and Paro.",
     accommodation:["2 nights Phuentsholing","2 nights Thimphu","2 nights Paro"],
-    inclusions:["3-star deluxe hotel","Breakfast and dinner","Tour guide","SDF of ₹1,200 per person per night"],
+    inclusions:[
+      "Sustainable Development Fee (SDF): ₹1,200 per night",
+      "Certified English-speaking Bhutanese tour guide",
+      "3-star / 3-star deluxe accommodation with breakfast and dinner",
+      "Pickup and drop in an AC vehicle, with non-AC travel inside Bhutan",
+      "Guide allowance",
+      "Driver allowances, toll tax, parking charges and state taxes",
+      "Immigration permit processing",
+    ],
+    exclusions:["Airfare / train fare","Entry fees to monuments, zoos and museums","Lunch"],
     notes:["Price is based on double sharing.","Distances and driving times are approximate. Permit processing and visits are subject to local conditions."],
     itinerary:[
       {title:"Bagdogra to Phuentsholing",details:["Pickup from Bagdogra and drive to Phuentsholing.","Approx. 160 km / 4 hours driving.","Meet and greet on arrival. Overnight at Phuentsholing."]},
