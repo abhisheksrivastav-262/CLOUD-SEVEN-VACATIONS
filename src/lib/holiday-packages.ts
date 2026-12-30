@@ -37,7 +37,7 @@ export const holidayPackages: TravelPackage[] = [
   },
   {
     slug:"manali",destination:"Manali",type:"Holiday",title:"Manali Holiday Package",
-    duration:"5 Nights / 6 Days",price:"₹8,250 per person",image:photo("manali-snow"),
+    duration:"4 Nights / 5 Days",price:"₹8,250 per person",image:photo("manali-snow"),
     gallery:["manali","manali-snow"].map(photo),highlights:"Mountain valleys · Premium resort · Personal car sightseeing",
     overview:"A mountain escape in Manali with a premium resort stay, meals and sightseeing by personal car. The supplied plan includes three resort nights and two nights of coach travel.",
     inclusions:["3 nights in a premium resort","Daily buffet breakfast and dinner","Sightseeing by personal car","Welcome drinks on arrival","2 nights of coach travel","Pickup and drop"],

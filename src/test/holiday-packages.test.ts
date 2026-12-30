@@ -21,5 +21,5 @@ it("includes the requested shorter duration in the Manali WhatsApp message",()=>
   const p=holidayPackages.find(x=>x.slug==="manali")!;
   const message=new URL(packageWhatsAppUrl(p,6,"Name: Test Traveller","4 nights / 5 days")).searchParams.get("text");
   expect(message).toContain("Please make it 4 nights / 5 days.");
-  expect(message).toContain("Duration: 5 Nights / 6 Days");
+  expect(message).toContain("Duration: 4 Nights / 5 Days");
 });

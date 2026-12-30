@@ -50,7 +50,7 @@ export function EnquiryForm({initialDestination="",initialType="",embedded=false
         <label>Number of travellers *<input name="travellers" type="number" min={packageInfo?.priceOptions?2:1} max="100" readOnly={!!packageInfo?.groupSize} defaultValue={packageInfo?.groupSize||Math.max(packageInfo?.priceOptions?2:1,initialTravellers||packageInfo?.priceOptions?.[0]?.min||1)} required/></label>
         <label>Travel type *<select name="type" defaultValue={travelTypes.includes(initialType)?initialType:""} required><option value="">Select a travel type</option>{travelTypes.map(t=><option key={t}>{t}</option>)}</select></label>
         {packageInfo&&<label className="full-field">Requested duration
-          <input name="requestedDuration" type="text" maxLength={100} defaultValue={packageInfo.slug==="manali"?"4 nights / 5 days":""} placeholder="Optional, e.g. 4 nights / 5 days"/>
+          <input name="requestedDuration" type="text" maxLength={100} defaultValue=""/>
         </label>}
         <label className="full-field">Message *<textarea name="message" defaultValue={packageInfo?`I am interested in the ${packageInfo.title}.`:""} rows={4} maxLength={1200} required placeholder="Tell us about your plans"/></label>
       </div>
