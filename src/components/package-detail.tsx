@@ -15,7 +15,7 @@ export function PackageDetail({slug}: {slug:string}) {
 function PackageContent({slug}: {slug:string}) {
   const p=packages.find(x=>x.slug===slug)!;
   const [photo,setPhoto]=useState(p.image);
-  const [travellers,setTravellers]=useState(p.groupSize||p.priceOptions?.[0]?.min||2);
+  const [travellers,setTravellers]=useState(p.groupSize||p.defaultTravellers||p.priceOptions?.[0]?.min||2);
   const tier=p.priceOptions?.find(x=>travellers>=x.min);
   const photos=[p.image,...(p.gallery||[])].filter((v,i,a)=>a.indexOf(v)===i);
   const canEnquire=!p.priceOptions||!!tier;

@@ -47,7 +47,7 @@ export function EnquiryForm({initialDestination="",initialType="",embedded=false
         <label>Email *<input name="email" type="email" autoComplete="email" maxLength={254} required/></label>
         <label>Destination *<input name="destination" list="destinations" defaultValue={initialDestination} maxLength={120} required/><datalist id="destinations">{destinations.map(d=><option key={d.slug} value={d.name}/>)}</datalist></label>
         <label>Travel date *<input name="date" type="date" required/></label>
-        <label>Number of travellers *<input name="travellers" type="number" min={packageInfo?.priceOptions?2:1} max="100" readOnly={!!packageInfo?.groupSize} defaultValue={packageInfo?.groupSize||Math.max(packageInfo?.priceOptions?2:1,initialTravellers||packageInfo?.priceOptions?.[0]?.min||1)} required/></label>
+        <label>Number of travellers *<input name="travellers" type="number" min={packageInfo?.priceOptions?2:1} max="100" readOnly={!!packageInfo?.groupSize} defaultValue={packageInfo?.groupSize||Math.max(packageInfo?.priceOptions?2:1,initialTravellers||packageInfo?.defaultTravellers||packageInfo?.priceOptions?.[0]?.min||1)} required/></label>
         <label>Travel type *<select name="type" defaultValue={travelTypes.includes(initialType)?initialType:""} required><option value="">Select a travel type</option>{travelTypes.map(t=><option key={t}>{t}</option>)}</select></label>
         {packageInfo&&<label className="full-field">Requested duration
           <input name="requestedDuration" type="text" maxLength={100} defaultValue=""/>
