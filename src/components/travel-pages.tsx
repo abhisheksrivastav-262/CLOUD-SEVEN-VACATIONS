@@ -23,6 +23,7 @@ export function PackageCards({type}: {type?:string|undefined}) {
     <div className="card-body"><p className="eyebrow"><span/>{p.type} · {p.duration}</p><h3>{p.title}</h3>
       <p>{p.overview || `A suggested ${p.type.toLowerCase()} itinerary in ${p.destination}, tailored to your preferences.`}</p>
       <p className="highlights">{p.highlights}</p>
+      <small className="package-provider">CLOUD SEVEN VACATIONS</small>
       <div className="package-rate"><strong>{p.price || "Request a quote"}</strong>
         <small>Departure · {p.departure||"To be confirmed"}</small>
         {p.groupSize&&<small>Group of {p.groupSize}</small>}

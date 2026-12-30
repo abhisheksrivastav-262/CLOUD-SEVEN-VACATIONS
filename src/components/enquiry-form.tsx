@@ -5,6 +5,7 @@ import { destinations, travelTypes } from "@/lib/travel-data";
 import { enquiryWhatsAppUrl } from "@/lib/enquiry-message";
 import { packageWhatsAppUrl, type TravelPackage } from "@/lib/holiday-packages";
 import { PageHeading } from "./travel-pages";
+import { BusinessContact } from "./business-contact";
 
 export function EnquiryForm({initialDestination="",initialType="",embedded=false,packageInfo,initialTravellers}: {initialDestination?:string;initialType?:string;embedded?:boolean;packageInfo?:TravelPackage;initialTravellers?:number}) {
   const save=useServerFn(submitTravelEnquiry);
@@ -16,11 +17,14 @@ export function EnquiryForm({initialDestination="",initialType="",embedded=false
     const form=event.currentTarget;
     const f=new FormData(form);
     const get=(key:string)=>String(f.get(key)||"").trim();
+    const requestedDuration=get("requestedDuration");
+    const message=get("message");
+    const durationRequest=requestedDuration?`Please make it ${requestedDuration.replace(/[.!?]+$/, "")}.`:"";
     const data={name:get("name"),phone:get("phone"),email:get("email"),destination:get("destination"),
-      travelDate:get("date"),travellers:Number(get("travellers")),travelType:get("type"),message:get("message"),trap:get("website")};
+      travelDate:get("date"),travellers:Number(get("travellers")),travelType:get("type"),message:[message,durationRequest].filter(Boolean).join("\n"),trap:get("website")};
     const details=[`Name: ${data.name}`,`Mobile: ${data.phone}`,`Email: ${data.email}`,
-      `Destination: ${data.destination}`,`Travel date: ${data.travelDate}`,`Travel type: ${data.travelType}`,`Message: ${data.message}`].join("\n");
-    const handoff=packageInfo?packageWhatsAppUrl(packageInfo,data.travellers,details):enquiryWhatsAppUrl(data);
+      `Destination: ${data.destination}`,`Travel date: ${data.travelDate}`,`Travel type: ${data.travelType}`,`Message: ${message}`].join("\n");
+    const handoff=packageInfo?packageWhatsAppUrl(packageInfo,data.travellers,details,requestedDuration):enquiryWhatsAppUrl(data);
     setUrl(handoff);
     setState("loading");
     // Open during the submit gesture so browsers can allow the new tab.
@@ -45,6 +49,9 @@ export function EnquiryForm({initialDestination="",initialType="",embedded=false
         <label>Travel date *<input name="date" type="date" required/></label>
         <label>Number of travellers *<input name="travellers" type="number" min={packageInfo?.priceOptions?2:1} max="100" readOnly={!!packageInfo?.groupSize} defaultValue={packageInfo?.groupSize||Math.max(packageInfo?.priceOptions?2:1,initialTravellers||packageInfo?.priceOptions?.[0]?.min||1)} required/></label>
         <label>Travel type *<select name="type" defaultValue={travelTypes.includes(initialType)?initialType:""} required><option value="">Select a travel type</option>{travelTypes.map(t=><option key={t}>{t}</option>)}</select></label>
+        {packageInfo&&<label className="full-field">Requested duration
+          <input name="requestedDuration" type="text" maxLength={100} defaultValue={packageInfo.slug==="manali"?"4 nights / 5 days":""} placeholder="Optional, e.g. 4 nights / 5 days"/>
+        </label>}
         <label className="full-field">Message *<textarea name="message" defaultValue={packageInfo?`I am interested in the ${packageInfo.title}.`:""} rows={4} maxLength={1200} required placeholder="Tell us about your plans"/></label>
       </div>
       <div hidden><input name="website" tabIndex={-1} autoComplete="off"/></div>

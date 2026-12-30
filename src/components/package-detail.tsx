@@ -1,3 +1,4 @@
+import { BusinessContact } from "./business-contact";
 
 import { Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, CalendarDays, MapPin, Users, PhoneCall } from "lucide-react";
@@ -20,7 +21,7 @@ function PackageContent({slug}: {slug:string}) {
   const canEnquire=!p.priceOptions||!!tier;
   return <>
     <section className="detail-hero package-hero"><img src={photo} alt={p.destination}/><div className="wrap">
-      <p className="eyebrow"><span/> CLOUD SEVEN HOLIDAYS</p><h1>{p.title}</h1>
+      <p className="eyebrow"><span/> CLOUD SEVEN VACATIONS</p><h1>{p.title}</h1>
       <p className="hero-package-price">{p.price || "Request a quote"} {p.slug==="bhutan"&&"· Double sharing"}</p>
     </div></section>
     <div className="wrap package-breadcrumb"><Link to="/packages">All packages</Link> / {p.title}</div>
@@ -36,10 +37,11 @@ function PackageContent({slug}: {slug:string}) {
         {!p.itinerary&&<><h3>Itinerary</h3><p>Request the full itinerary from Cloud Seven Vacations.</p></>}
         <h3>Important information</h3><ul>{(p.notes||[]).map(x=><li key={x}>{x}</li>)}<li>Final rates and availability must be confirmed with Cloud Seven Vacations.</li></ul>
         <h2 id="travel-enquiry">Travel enquiry</h2><p>Share your dates and contact details with our team.</p>
+        <BusinessContact/>
         <EnquiryForm embedded packageInfo={p} initialDestination={p.destination} initialType={p.type==="Holiday"?"Customized Holiday":p.type}/>
       </div>
       <aside className="package-booking">
-        <p className="eyebrow"><span/> PLAN THIS JOURNEY</p><h3>{p.price||"Request a quote"}</h3>
+        <p className="eyebrow"><span/> CLOUD SEVEN VACATIONS PACKAGE</p><h3>{p.price||"Request a quote"}</h3>
         {p.slug==="bhutan"&&<p>Per person on a double-sharing basis.</p>}
         {p.groupSize&&<p>Price for a group of {p.groupSize}.</p>}
         {p.priceOptions&&<div className="price-tiers">{p.priceOptions.map(t=><div key={t.min}><strong>{t.price}</strong><small>Minimum {t.min} persons</small></div>)}<p className="offer-note">Early booking offer · Ask about current rates.</p></div>}

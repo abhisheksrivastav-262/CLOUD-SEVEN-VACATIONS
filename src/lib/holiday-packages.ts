@@ -20,7 +20,7 @@ export const holidayPackages: TravelPackage[] = [
       {title:"Bagdogra to Phuentsholing",details:["Pickup from Bagdogra and drive to Phuentsholing.","Approx. 160 km / 4 hours driving.","Meet and greet on arrival. Overnight at Phuentsholing."]},
       {title:"Phuentsholing to Thimphu",details:["Morning permit processing.","Visit Kharbandi Gompa / Milerapa Lhakhang and enjoy mountain views and countryside.","Drive to Thimphu, Bhutan’s capital. Approx. 180 km / 6 hours.","Overnight at Thimphu."]},
       {title:"Dochula Pass and Punakha sightseeing",details:["Full-day sightseeing at Dochula Pass (3,080 metres) with Himalayan views.","Visit Punakha Dzong and the junction of the Pho Chu and Mo Chu rivers.","Visit the suspension bridge and Chimmi Monastery view.","Return to Thimphu for the overnight stay."]},
-      {title:"Thimphu sightseeing to Paro",details:["SAARC Building (outside view), National Library and Handicraft Emporium.","Simply Bhutan, National Memorial Chorten, Buddha Point and Hindu Temple.","Takin Reserve Centre, Tashichodzong (Seat of Government), Folk Heritage Museum, Zorig Chusum School, Buddhist Art Gallery and Clock Tower Square.","Drive to Paro, approx. 65 km / 2 hours. Overnight at Paro."]},
+      {title:"Thimphu sightseeing to Paro",details:["SAARC Building (outside view), National Library and Handicraft Emporium.","Local cultural museum, National Memorial Chorten, Buddha Point and Hindu Temple.","Takin Reserve Centre, Tashichodzong (Seat of Government), Folk Heritage Museum, Zorig Chusum School, Buddhist Art Gallery and Clock Tower Square.","Drive to Paro, approx. 65 km / 2 hours. Overnight at Paro."]},
       {title:"Paro local sightseeing",details:["Visit Nya Mey Zam Bridge, Rinpung Dzong and Kichu Lhakhang.","Paro International Airport viewpoint, Tiger Nest viewpoint and museum.","Overnight at Paro."]},
       {title:"Paro to Phuentsholing",details:["Morning departure from Paro. Approx. 180 km / 6 hours.","Overnight at Phuentsholing."]},
       {title:"Phuentsholing to Bagdogra",details:["Drive to Bagdogra, approx. 160 km / 4 hours.","Drop at Bagdogra. Tour concludes."]},
@@ -30,8 +30,8 @@ export const holidayPackages: TravelPackage[] = [
     slug:"manali",destination:"Manali",type:"Holiday",title:"Manali Holiday Package",
     duration:"5 Nights / 6 Days",price:"₹8,250 per person",image:photo("manali-snow"),
     gallery:["manali","manali-snow"].map(photo),highlights:"Mountain valleys · Premium resort · Personal car sightseeing",
-    overview:"A mountain escape in Manali with a premium resort stay, meals and sightseeing by personal car. The supplied plan includes three resort nights and two nights of Volvo journey.",
-    inclusions:["3 nights in a premium resort","Daily buffet breakfast and dinner","Sightseeing by personal car","Welcome drinks on arrival","2 nights Volvo journey","Pickup and drop"],
+    overview:"A mountain escape in Manali with a premium resort stay, meals and sightseeing by personal car. The supplied plan includes three resort nights and two nights of coach travel.",
+    inclusions:["3 nights in a premium resort","Daily buffet breakfast and dinner","Sightseeing by personal car","Welcome drinks on arrival","2 nights of coach travel","Pickup and drop"],
     notes:["Departure location and day-wise schedule are to be confirmed with the company."],
   },
   {
@@ -53,11 +53,12 @@ export const holidayPackages: TravelPackage[] = [
     notes:["₹18,000 per person is for a group of 4.","Request the full itinerary and confirmed inclusions from the company."],
   },
 ];
-export function packageWhatsAppUrl(p: TravelPackage, travellers: number, contactDetails?:string) {
+export function packageWhatsAppUrl(p: TravelPackage, travellers: number, contactDetails?:string, requestedDuration?:string) {
   const tier=p.priceOptions?.find(x=>travellers>=x.min);
   const price=tier?.price || p.price || "Request a quote";
   const message=["Hello Cloud Seven Vacations,","",`I am interested in booking the ${p.title}.`,"",
     `Package Price: ${price}`,`Duration: ${p.duration}`,`Number of Travellers: ${travellers}`,"",
+    ...(requestedDuration?[`Please make it ${requestedDuration.replace(/[.!?]+$/, "")}.`,""]:[]),
     "Please share the complete itinerary, availability and booking details.", ...(contactDetails?["","Traveller details:",contactDetails]:[]),"","Thank you."].join("\n");
   return `https://wa.me/918076596242?text=${encodeURIComponent(message)}`;
 }

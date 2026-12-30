@@ -16,3 +16,10 @@ describe("Holiday package enquiries",()=>{
     expect(new URL(packageWhatsAppUrl(p,Number(n))).searchParams.get("text")).toContain(String(price));
   });
 });
+
+it("includes the requested shorter duration in the Manali WhatsApp message",()=>{
+  const p=holidayPackages.find(x=>x.slug==="manali")!;
+  const message=new URL(packageWhatsAppUrl(p,6,"Name: Test Traveller","4 nights / 5 days")).searchParams.get("text");
+  expect(message).toContain("Please make it 4 nights / 5 days.");
+  expect(message).toContain("Duration: 5 Nights / 6 Days");
+});
