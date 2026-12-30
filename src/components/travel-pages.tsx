@@ -25,7 +25,7 @@ export function PackageCards({type}: {type?:string|undefined}) {
       <p className="highlights">{p.highlights}</p>
       <small className="package-provider">CLOUD SEVEN VACATIONS</small>
       <div className="package-rate"><strong>{p.price || "Request a quote"}</strong>
-        <small>Departure · {p.departure||"To be confirmed"}</small>
+        <small>EX · {p.ex||"To be confirmed"}</small>
         {p.groupSize&&<small>Group of {p.groupSize}</small>}
         {p.slug==="bhutan"&&<small>Double sharing</small>}
         {p.priceOptions&&<small>Rates vary by group size</small>}

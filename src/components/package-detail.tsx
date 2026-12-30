@@ -27,7 +27,7 @@ function PackageContent({slug}: {slug:string}) {
     <div className="wrap package-breadcrumb"><Link to="/packages">All packages</Link> / {p.title}</div>
     <section className="wrap package-detail-layout">
       <div className="package-content">
-        <div className="package-facts"><span><CalendarDays size={18}/> {p.duration}</span><span><MapPin size={18}/> {p.departure||"Departure to be confirmed"}</span>{p.groupSize&&<span><Users size={18}/> Group of {p.groupSize}</span>}</div>
+        <div className="package-facts"><span><CalendarDays size={18}/> {p.duration}</span><span><MapPin size={18}/> {p.ex||"EX to be confirmed"}</span>{p.groupSize&&<span><Users size={18}/> Group of {p.groupSize}</span>}</div>
         <h2>Package overview</h2><p>{p.overview||`A suggested ${p.type.toLowerCase()} journey to ${p.destination}. Discuss your preferred pace and dates with our team.`}</p>
         <h3>Highlights</h3><p>{p.highlights}</p>
         {photos.length>1&&<div className="package-gallery" aria-label="Destination photo gallery">{photos.map((src,i)=><button key={src} className={photo===src?"selected":""} onClick={()=>setPhoto(src)} aria-label={`Show ${p.destination} photo ${i+1}`} aria-pressed={photo===src}><img src={src} alt="" loading="lazy"/></button>)}</div>}
