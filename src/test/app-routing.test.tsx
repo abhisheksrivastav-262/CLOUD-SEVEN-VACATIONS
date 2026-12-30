@@ -12,8 +12,8 @@ describe("App routing",()=>{
   it.each(paths)("matches %s",path=>{
     expect(router.matchRoutes(path).at(-1)?.routeId).not.toBe(rootRouteId);
   });
-  it("has eight international and eight Indian guides",()=>{
-    expect(destinations.filter(d=>d.region==="international")).toHaveLength(8);
+  it("has nine international and eight Indian guides",()=>{
+    expect(destinations.filter(d=>d.region==="international")).toHaveLength(9);
     expect(destinations.filter(d=>d.region==="domestic")).toHaveLength(8);
   });
 });

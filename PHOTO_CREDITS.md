@@ -29,4 +29,9 @@ Locally optimized images from Unsplash.
 
 ## Sri Lanka
 
-[Landscape view of Sigiriya Fortress](https://commons.wikimedia.org/wiki/File:Landscape_view_of_Sigiriya_Fortress.jpg) by WKMI96, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Resized and converted to WebP.
+Main Sri Lanka image supplied by the user, resized and converted to WebP.
+
+## Vietnam
+
+- Main Vietnam image supplied by the user, resized to WebP.
+- [Train street, Hanoi](https://commons.wikimedia.org/wiki/File:Train_street,_Hanoi_(50012106061).jpg) by Rod Waddington, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). Resized to WebP.

@@ -14,6 +14,7 @@ export const destinations = ([
   ["Switzerland","international","photo-1464822759023-fed622ff2c3b","Alpine peaks, lakes and scenic rail journeys define this mountain getaway.","Zermatt, Lake Lucerne, Jungfrau region","June–September for hiking; December–March for snow"],
   ["Bali","international","photo-1537996194471-e657df975ab4","Temple landscapes, rice terraces and coastal retreats offer a varied island journey.","Ubud, Uluwatu, Tegallalang","April–October"],
   ["Sri Lanka","international","sri-lanka","Explore ancient rock fortresses, lush tea country and tropical coastlines.","Sigiriya, Kandy, Ella, Galle","December–April for the south and west coast"],
+  ["Vietnam","international","vietnam","Explore limestone islands in Ha Long Bay, historic streets and lantern-lit towns.","Ha Long Bay, Hanoi, Hoi An, Ho Chi Minh City","Varies by region; March–April is a popular time to explore"],
   ["Thailand","international","photo-1528181304800-259b08848526","From Bangkok temples to island beaches, Thailand offers many ways to explore.","Bangkok, Chiang Mai, Phuket","November–February for much of the country"],
   ["Singapore","international","photo-1525625293386-3f8f99389edd","A compact city with gardens, waterfront architecture and diverse food neighbourhoods.","Gardens by the Bay, Marina Bay, Chinatown","February–April"],
   ["Malaysia","international","photo-1596422846543-75c6fc197f07","City skylines and tropical islands make Malaysia a versatile holiday choice.","Kuala Lumpur, Langkawi, George Town","December–April for the west coast"],
